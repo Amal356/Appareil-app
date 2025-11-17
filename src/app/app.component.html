@@ -1,0 +1,43 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" routerLink="home">Appareils App</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="home">Accueil</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="appareils">Appareils</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="contact">Contact</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="login">Login</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <div class="row">
+    <div class="col-6 col-md-6 d-flex flex-column align-items-start gap-3">
+      <button class="btn btn-warning">Retour</button>
+      <app-premier></app-premier>
+      <span class="fw-semibold">Appareils suivis : {{ appareilList.length }}</span>
+      <div class="btn-group">
+        <button class="btn btn-success" [disabled]="!isAuth" (click)="onAllumer()">Allumer tout</button>
+        <button class="btn btn-danger" [disabled]="!isAuth" (click)="onEteindre()">Eteindre tout</button>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-4">
+    <div class="col-12">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>

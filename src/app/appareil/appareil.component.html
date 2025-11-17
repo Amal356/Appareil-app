@@ -1,0 +1,15 @@
+<li class="list-group-item">
+  <div class="card mb-2">
+    <div class="card-body" [ngClass]="{'bg-success text-white': appareilStatus === 'Allumé', 
+                                        'bg-danger text-white': appareilStatus === 'Eteint'}">
+      <h5 class="card-title">{{ appareilName }}</h5>
+      <p class="card-text">Statut: {{ getStatus() }}</p>
+      <input type="text" class="form-control mb-2" [(ngModel)]="appareilName" />
+      <div class="btn-group" role="group">
+        <button class="btn btn-success btn-sm" (click)="onSwitch(true)">Allumer</button>
+        <button class="btn btn-danger btn-sm" (click)="onSwitch(false)">Eteindre</button>
+        <a class="btn btn-info btn-sm text-white" [routerLink]="['/appareils', appareilId ?? index]">Détail</a>
+      </div>
+    </div>
+  </div>
+</li>

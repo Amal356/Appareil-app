@@ -1,0 +1,23 @@
+<div class="row">
+  <div class="col-12">
+    <div *ngIf="appareil" class="card">
+      <div class="card-header">
+        <h2>{{ appareil.name }}</h2>
+      </div>
+      <div class="card-body">
+        <p><strong>Statut:</strong> {{ appareil.status }}</p>
+        <p *ngIf="appareil._id"><strong>ID:</strong> {{ appareil._id }}</p>
+        <p *ngIf="index !== null"><strong>Index:</strong> {{ index }}</p>
+        <p *ngIf="!appareil._id && index === null">
+          Impossible de retrouver l'appareil demandé.
+        </p>
+      </div>
+      <div class="card-footer">
+        <a routerLink="/appareils" class="btn btn-primary">Retour à la liste</a>
+      </div>
+    </div>
+    <div *ngIf="!appareil" class="alert alert-warning">
+      Appareil non trouvé
+    </div>
+  </div>
+</div>
